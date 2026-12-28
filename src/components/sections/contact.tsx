@@ -4,7 +4,7 @@ import { Mark } from "../logo";
 
 /** The one orange screen. In motion it opens as a circle over the founders. */
 export function Contact() {
-  const { contact, email, whatsapp, name, place, line } = site;
+  const { contact, email, whatsapp, profiles, name, place, line } = site;
   return (
     <Layer tone="signal" entrance="iris" className="contact">
       <footer data-scene="contact" className="motion:h-[190lvh]">
@@ -34,6 +34,11 @@ export function Contact() {
               <span>
                 {name}, {place}
               </span>
+              {profiles.map(({ label, href }) => (
+                <a key={href} href={href} className="underline underline-offset-4">
+                  {label}
+                </a>
+              ))}
               <span>{line}</span>
             </p>
           </div>

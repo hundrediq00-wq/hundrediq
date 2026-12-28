@@ -11,6 +11,7 @@ export function Organization() {
     logo: `${address}/icon.svg`,
     description: site.meta.description,
     slogan: site.line,
+    sameAs: site.profiles.map(({ href }) => href),
     address: { "@type": "PostalAddress", addressLocality: site.place, addressCountry: "EG" },
     founder: site.people.founders.map(({ name, role }) => ({
       "@type": "Person",

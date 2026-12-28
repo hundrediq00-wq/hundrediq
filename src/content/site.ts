@@ -51,6 +51,8 @@ type SiteContent = {
   email: string;
   /** Country code and number, digits only. Without it the button is not shown. */
   whatsapp?: string;
+  /** Our own pages elsewhere. Search engines use them to recognise the company. */
+  profiles: { label: string; href: string }[];
   meta: { title: string; description: string };
   nav: Link[];
   hero: { text: string };
@@ -75,6 +77,7 @@ export const site: SiteContent = {
   place: "Cairo",
   email: "hello@hundrediq.com",
   whatsapp: "201100543866",
+  profiles: [{ label: "LinkedIn", href: "https://www.linkedin.com/company/hundrediq/" }],
   meta: {
     title: "HundredIQ. A hundred steps ahead.",
     description: "HundredIQ is a company in Cairo. We build apps and run AI marketing.",
