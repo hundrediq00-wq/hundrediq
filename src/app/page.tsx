@@ -7,11 +7,11 @@ import { Making } from "@/components/sections/making";
 import { Opening } from "@/components/sections/opening";
 import { People } from "@/components/sections/people";
 import { Services } from "@/components/sections/services";
-import { site } from "@/content/site";
+import { showEshtraky, site } from "@/content/site";
 
 const images = {
-  screens: site.eshtraky.screens.map(({ image }) => image.src),
-  crowd: site.eshtraky.crowd.map(({ src }) => src),
+  screens: showEshtraky ? site.eshtraky.screens.map(({ image }) => image.src) : [],
+  crowd: showEshtraky ? site.eshtraky.crowd.map(({ src }) => src) : [],
 };
 
 export default function Home() {
@@ -31,11 +31,15 @@ export default function Home() {
           <Opening />
           <div id="what-we-do" />
           <Services />
-          <div id="eshtraky" />
-          <Eshtraky />
-          <Layer tone="paper" solidNav className="bg-white">
-            <Making />
-          </Layer>
+          {showEshtraky && (
+            <>
+              <div id="eshtraky" />
+              <Eshtraky />
+              <Layer tone="paper" solidNav className="bg-white">
+                <Making />
+              </Layer>
+            </>
+          )}
           <div id="people" />
           <People />
         </main>

@@ -46,6 +46,9 @@ type SiteContent = {
   contact: TextBlock;
 };
 
+/** Hidden until the app launches. Set to true to bring back its sections and nav link. */
+export const showEshtraky: boolean = false;
+
 export const site: SiteContent = {
   name: "HundredIQ",
   line: "A hundred steps ahead.",
@@ -57,7 +60,7 @@ export const site: SiteContent = {
   },
   nav: [
     { label: "What we do", href: "#what-we-do" },
-    { label: "Eshtraky", href: "#eshtraky" },
+    ...(showEshtraky ? [{ label: "Eshtraky", href: "#eshtraky" } as const] : []),
     { label: "People", href: "#people" },
     { label: "Contact", href: "#contact" },
   ],
