@@ -59,6 +59,9 @@
   html {
     background: var(--color-white);
     color: var(--color-ink);
+  }
+  /* Only once the 3D runs: a link from another page has to land at once. */
+  html.motion {
     scroll-behavior: smooth;
   }
   body {
@@ -95,9 +98,6 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
     * {
       transition: none !important;
     }

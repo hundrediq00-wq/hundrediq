@@ -19,7 +19,16 @@ export function Services() {
                 className="ink-hover flex min-h-52 wide:min-h-[clamp(16rem,44vh,30rem)] flex-col justify-between bg-white p-[clamp(1.5rem,3vw,3.5rem)]"
               >
                 <h3 className="title">{item.title}</h3>
-                <p className="mt-10 max-w-[38ch] text-steel">{item.text}</p>
+                <div className="mt-10">
+                  <p className="max-w-[38ch] text-steel">{item.text}</p>
+                  {/* The whole card is the link. */}
+                  <a
+                    href={item.path}
+                    className="mt-4 inline-block font-bold underline underline-offset-4 after:absolute after:inset-0"
+                  >
+                    {item.more}
+                  </a>
+                </div>
               </div>
             ))}
           </div>

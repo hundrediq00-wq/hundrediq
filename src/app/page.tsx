@@ -7,6 +7,7 @@ import { Making } from "@/components/sections/making";
 import { Opening } from "@/components/sections/opening";
 import { People } from "@/components/sections/people";
 import { Services } from "@/components/sections/services";
+import { SkipLink } from "@/components/skip-link";
 import { showEshtraky, site } from "@/content/site";
 
 const images = {
@@ -18,12 +19,7 @@ const images = {
 export default function Home() {
   return (
     <>
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-side focus:z-40 focus:bg-ink focus:px-5 focus:py-3 focus:text-white"
-      >
-        Skip to content
-      </a>
+      <SkipLink />
       <Nav />
       {/* One shared parent, so that every layer can stay under the ones after it.
           The empty anchors keep links right while the layers are pinned. */}

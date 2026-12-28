@@ -4,7 +4,9 @@ import { Mark } from "./logo";
 export function Nav() {
   return (
     <nav aria-label="Main" data-nav data-tone="light" className="nav px-side py-4">
-      <a href="#top" aria-label={`${site.name}, home`} className="block py-2">
+      {/* A plain link on purpose: the 3D layer starts with a full page load. */}
+      {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+      <a href="/#top" aria-label={`${site.name}, home`} className="block py-2">
         <Mark zero="nav" className="h-auto w-14" />
       </a>
       <ul className="flex gap-4 text-small wide:gap-10">

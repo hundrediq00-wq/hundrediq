@@ -53,10 +53,20 @@ type Section = {
 
 const MAX_SHARPNESS = 2;
 
+/** The place the address points to, if the page is resting on it. */
+function restingAnchor() {
+  const anchor = location.hash && document.getElementById(location.hash.slice(1));
+  if (!anchor) return null;
+  const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+  return atEnd || Math.abs(anchor.getBoundingClientRect().top) < 4 ? anchor : null;
+}
+
 /** Starts the whole moving layer. Returns a function that stops it. Throws without WebGL. */
 export function startStage(images: StageImages): () => void {
   const studio = createStudio();
   const root = document.documentElement;
+  /* Motion makes the page longer, so a link from another page has to land again. */
+  const anchor = restingAnchor();
   root.classList.add("motion", "settling");
 
   const stop = new AbortController();
@@ -227,6 +237,7 @@ export function startStage(images: StageImages): () => void {
   for (const el of stack.elements) resize.observe(el);
   document.fonts.ready.then(() => !signal.aborted && measure());
   measure();
+  anchor?.scrollIntoView({ behavior: "instant" });
   /* Everything takes its first place at once, without a transition. */
   setTimeout(() => root.classList.remove("settling"), 120);
 

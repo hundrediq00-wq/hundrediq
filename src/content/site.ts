@@ -14,8 +14,8 @@ import youssef from "@/assets/founders/youssef.webp";
 export type ShapeKind = "0" | "1" | "100" | "IQ";
 
 type TextBlock = { title: string; text: string };
-type Link = { label: string; href: `#${string}` };
-type Step = TextBlock & { shape: ShapeKind };
+type Link = { label: string; href: `/#${string}` };
+export type Step = TextBlock & { shape: ShapeKind };
 type Screen = TextBlock & { image: StaticImageData; alt: string };
 type Founder = {
   name: string;
@@ -36,7 +36,7 @@ type SiteContent = {
   nav: Link[];
   hero: { text: string };
   about: TextBlock;
-  services: { title: string; items: TextBlock[]; steps: Step[] };
+  services: { title: string; items: (TextBlock & { path: string; more: string })[]; steps: Step[] };
   eshtraky: {
     name: string;
     text: string;
@@ -64,10 +64,10 @@ export const site: SiteContent = {
     description: "HundredIQ is a company in Cairo. We build apps and run AI marketing.",
   },
   nav: [
-    { label: "What we do", href: "#what-we-do" },
-    ...(showEshtraky ? [{ label: "Eshtraky", href: "#eshtraky" } as const] : []),
-    { label: "People", href: "#people" },
-    { label: "Contact", href: "#contact" },
+    { label: "What we do", href: "/#what-we-do" },
+    ...(showEshtraky ? [{ label: "Eshtraky", href: "/#eshtraky" } as const] : []),
+    { label: "People", href: "/#people" },
+    { label: "Contact", href: "/#contact" },
   ],
   hero: {
     text: "We’re HundredIQ, a company in Cairo. We build apps and run AI marketing.",
@@ -82,10 +82,14 @@ export const site: SiteContent = {
       {
         title: "Apps",
         text: "We design them, build them and run them: the phone, the web and the server behind.",
+        path: "/apps",
+        more: "More about apps",
       },
       {
         title: "AI marketing",
         text: "Campaigns planned, made and measured with AI, from the first idea to the report.",
+        path: "/ai-marketing",
+        more: "More about AI marketing",
       },
     ],
     steps: [
