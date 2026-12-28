@@ -1,0 +1,512 @@
+@import "tailwindcss";
+
+/* Every brand value lives here. Components only use the names. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-fog: #e6e8ea;
+  --color-ink: #0b0b0c;
+  --color-signal: #ff4b12;
+  --color-steel: #5b5d61;
+  --color-lime: #d6f400;
+  --color-line: rgb(11 11 12 / 0.18);
+
+  --text-*: initial;
+  --text-headline: clamp(2.375rem, 6vw, 6.25rem);
+  --text-headline--line-height: 0.98;
+  --text-headline--letter-spacing: -0.045em;
+  --text-title: clamp(1.875rem, 3.9vw, 4rem);
+  --text-title--line-height: 1.02;
+  --text-title--letter-spacing: -0.045em;
+  --text-subhead: clamp(1.3125rem, 1.75vw, 1.75rem);
+  --text-subhead--line-height: 1.15;
+  --text-subhead--letter-spacing: -0.025em;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.55;
+  --text-small: 1rem;
+  --text-small--line-height: 1.55;
+
+  --spacing-side: clamp(1.25rem, 6vw, 7rem);
+  --spacing-air: clamp(5rem, 17vh, 12.5rem);
+  --spacing-gap: clamp(1.75rem, 5vw, 6.5rem);
+
+  --radius-*: initial;
+  --radius-phone: 13% / 6.1%;
+}
+
+@theme inline {
+  --font-sans: var(--font-archivo), Arial, sans-serif;
+}
+
+/* Side by side: large screens, and phones or small tablets held sideways. */
+@custom-variant wide {
+  @media (min-width: 901px), (min-width: 640px) and (orientation: landscape) {
+    @slot;
+  }
+}
+
+/* A phone on its side. */
+@custom-variant short {
+  @media (orientation: landscape) and (max-height: 520px) {
+    @slot;
+  }
+}
+
+/* The 3D layer is running. Without it the page is still and complete. */
+@custom-variant motion (html.motion &);
+
+@layer base {
+  html {
+    background: var(--color-white);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+  body {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  p,
+  dd {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 6px;
+  }
+
+  /* Big monitors and televisions: rem grows, so everything grows with it. */
+  @media (min-width: 1800px) and (min-height: 950px) {
+    html {
+      font-size: max(100%, min(0.9vw, 1.6vh));
+    }
+  }
+  /* Tablets held upright: one column, so the words can be larger. */
+  @media (min-width: 600px) and (max-width: 900px) and (orientation: portrait) {
+    :root {
+      --text-headline: 8.6vw;
+      --text-title: 6.4vw;
+      --text-subhead: 3.3vw;
+      --text-body: 1.25rem;
+    }
+  }
+  @media (orientation: landscape) and (max-height: 520px) {
+    html {
+      font-size: 87.5%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    * {
+      transition: none !important;
+    }
+  }
+}
+
+@utility headline {
+  font-size: var(--text-headline);
+  line-height: var(--text-headline--line-height);
+  letter-spacing: var(--text-headline--letter-spacing);
+  font-weight: 800;
+  font-stretch: 125%;
+  text-wrap: balance;
+}
+
+@utility title {
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+  letter-spacing: var(--text-title--letter-spacing);
+  font-weight: 800;
+  font-stretch: 125%;
+  text-wrap: balance;
+}
+
+@utility subhead {
+  font-size: var(--text-subhead);
+  line-height: var(--text-subhead--line-height);
+  letter-spacing: var(--text-subhead--letter-spacing);
+  font-weight: 700;
+  font-stretch: 125%;
+  text-wrap: balance;
+}
+
+/* ---- Still or moving ---- */
+
+html.settling * {
+  transition: none !important;
+}
+
+/* Outside the layers on purpose: these states win over the utilities. */
+
+.motion-only {
+  display: none;
+}
+html.motion .motion-only {
+  display: revert;
+}
+html.motion .flat-only {
+  display: none;
+}
+/* Do not flash the flat mark while the 3D is on its way. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  html:not(.flat) .hero .flat-only {
+    visibility: hidden;
+  }
+}
+
+/* ---- The pile ---- */
+
+.layer {
+  position: relative;
+  isolation: isolate;
+}
+html.motion .layer {
+  position: sticky;
+  overflow: clip;
+}
+html.motion .layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: var(--color-ink);
+  opacity: calc(var(--covered, 0) * 0.5);
+  pointer-events: none;
+}
+html.motion .pin {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  overflow: clip;
+  isolation: isolate;
+}
+html.motion .contact {
+  margin-top: -100lvh;
+  pointer-events: none;
+}
+html.motion .contact-pin {
+  pointer-events: auto;
+  clip-path: circle(
+    calc(var(--open, 0) * 115vmax) at var(--iris-x, 50%) var(--iris-y, 50%)
+  );
+}
+
+/* ---- Nav ---- */
+
+.nav {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-ink);
+}
+.nav-zero {
+  fill: var(--color-signal);
+}
+html.motion .nav {
+  position: fixed;
+  transition:
+    color 0.4s,
+    background-color 0.4s,
+    translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: nav-in 0.9s 3s both;
+}
+html.motion .nav:focus-within {
+  animation: none;
+}
+html.motion .nav[data-away]:not(:focus-within) {
+  translate: 0 -100%;
+}
+html.motion .nav[data-solid] {
+  background: var(--color-fog);
+}
+html.motion .nav[data-solid][data-tone="paper"] {
+  background: var(--color-white);
+}
+html.motion .nav[data-tone="dark"] {
+  color: var(--color-white);
+}
+html.motion .nav[data-tone="signal"] .nav-zero {
+  fill: var(--color-white);
+}
+html.motion .nav[data-tone="lime"] .nav-zero {
+  fill: currentColor;
+}
+@keyframes nav-in {
+  from {
+    opacity: 0;
+  }
+}
+/* A small zero turns into view under the link. */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-left: -0.3125rem;
+  border: 0.1875rem solid currentColor;
+  border-radius: 50%;
+  opacity: 0;
+  transform: rotateY(90deg);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.2s;
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Headlines that turn ---- */
+
+.turning {
+  display: inline-block;
+}
+html.motion .turning {
+  opacity: 0;
+  transform: perspective(40rem) rotateY(88deg);
+  transform-origin: 0 50%;
+  transition:
+    transform 0.5s cubic-bezier(0.4, 0, 1, 1),
+    opacity 0.3s 0.1s;
+}
+html.motion :is([data-in], [data-on]) .turning {
+  opacity: 1;
+  transform: perspective(40rem);
+  transition:
+    transform 1.1s calc(var(--i) * 0.055s) cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.15s calc(var(--i) * 0.055s);
+}
+
+/* ---- Opening ---- */
+
+html.motion .hero-words {
+  position: relative;
+  transition: opacity 0.35s;
+}
+html.motion .hero:not([data-on]) .hero-words {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s,
+    visibility 0s 0.35s;
+}
+/* The headline is there from the first moment, and turns white where black passes behind it. */
+html.motion [data-playing] .hero-words {
+  color: var(--color-white);
+  mix-blend-mode: difference;
+}
+html.motion .about .late {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+html.motion .about[data-on] .late {
+  opacity: 1;
+  transition: opacity 0.9s 0.5s;
+}
+
+/* ---- Steps ---- */
+
+html.motion .step {
+  border-top: 1px solid var(--color-line);
+  padding-block: 1.25rem;
+}
+html.motion .step-title {
+  font-size: clamp(1.25rem, 2.5vw, 3rem);
+  transform-origin: 0 50%;
+  opacity: 0.32;
+  transition:
+    opacity 0.4s,
+    scale 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html.motion .step[data-on] .step-title {
+  opacity: 1;
+  scale: 1.16;
+}
+html.motion .step-text {
+  max-height: 0;
+  opacity: 0;
+  overflow: clip;
+  transition:
+    max-height 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.3s;
+}
+html.motion .step[data-on] .step-text {
+  max-height: 8em;
+  padding-top: 0.75rem;
+  opacity: 1;
+  transition:
+    max-height 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.6s 0.2s;
+}
+
+/* On an upright phone or tablet there is room for one step at a time. */
+@media (max-width: 639px), (max-width: 900px) and (orientation: portrait) {
+  html.motion .steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html.motion .step {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  html.motion .step[data-on] {
+    opacity: 1;
+    transition: opacity 0.5s 0.15s;
+  }
+  html.motion .step .step-title {
+    font-size: var(--text-title);
+    scale: 1;
+  }
+  html.motion .step .step-text {
+    max-height: none;
+    padding-top: 0.75rem;
+  }
+}
+
+/* ---- Eshtraky ---- */
+
+.lime-flood {
+  display: none;
+}
+html.motion .lime-flood {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: var(--color-lime);
+  clip-path: var(--flood, circle(0));
+}
+.app-name {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 15.4vw;
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  transform: translate(-50%, -50%);
+  transition:
+    transform 0.9s cubic-bezier(0.6, 0, 0.2, 1),
+    opacity 0.5s;
+}
+html.motion .phone-pin:not([data-at="0"], [data-at="6"]) .app-name {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.86);
+}
+html.motion .phone-pin[data-at="6"] .app-name {
+  transform: translate(-50%, -50%) translateY(-24svh);
+}
+@media (min-width: 901px), (orientation: landscape) {
+  html.motion .phone-pin[data-at="6"] .app-name {
+    transform: translate(-50%, -50%) translateY(-34svh);
+  }
+}
+html.motion .app-intro {
+  transition: opacity 0.5s;
+}
+html.motion .phone-pin:is([data-at="0"], [data-at="6"]) .app-intro {
+  opacity: 0;
+}
+html.motion .screens {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+html.motion .screen {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: perspective(60rem) rotateY(-50deg);
+  transform-origin: 0 50%;
+  transition:
+    opacity 0.25s,
+    transform 0.5s;
+}
+html.motion .screen[data-on] {
+  opacity: 1;
+  transform: perspective(60rem);
+  transition:
+    opacity 0.5s 0.2s,
+    transform 0.9s 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.app-made {
+  position: absolute;
+  bottom: clamp(1.5rem, 4svh, 3rem);
+  left: var(--spacing-side);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.app-made[data-on] {
+  opacity: 1;
+  transition: opacity 0.6s 0.5s;
+}
+
+/* ---- Hovers ---- */
+
+.ink-hover {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  transition: color 0.35s;
+}
+.ink-hover::before {
+  content: "";
+  position: absolute;
+  top: var(--y, 50%);
+  left: var(--x, 50%);
+  z-index: -1;
+  width: 230%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-ink);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.75s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.project-name {
+  transition: translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (hover: hover) {
+  .ink-hover:hover {
+    color: var(--color-white);
+  }
+  .ink-hover:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .ink-hover :is(p, span) {
+    transition: color 0.35s;
+  }
+  .ink-hover:hover :is(p, span) {
+    color: var(--color-fog);
+  }
+  .ink-hover:hover .project-name {
+    translate: 0.5em 0;
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.5rem;
+  background: var(--color-ink);
+  color: var(--color-white);
+  font-weight: 700;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.button:hover {
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+.button:focus-visible {
+  outline-color: var(--color-ink);
+}
