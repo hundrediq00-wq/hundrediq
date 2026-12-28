@@ -30,6 +30,8 @@ type SiteContent = {
   place: string;
   /** Not confirmed as active yet. Check before launch. */
   email: string;
+  /** Country code and number, digits only. Without it the button is not shown. */
+  whatsapp?: string;
   meta: { title: string; description: string };
   nav: Link[];
   hero: { text: string };
