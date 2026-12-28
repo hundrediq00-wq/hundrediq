@@ -187,9 +187,8 @@ html.motion .contact {
 }
 html.motion .contact-pin {
   pointer-events: auto;
-  clip-path: circle(
-    calc(var(--open, 0) * 115vmax) at var(--iris-x, 50%) var(--iris-y, 50%)
-  );
+  /* From below, so that it never opens on a face. */
+  clip-path: circle(calc(var(--open, 0) * 125vmax) at 50% 100%);
 }
 
 /* ---- Nav ---- */
@@ -225,6 +224,9 @@ html.motion .nav[data-solid] {
 }
 html.motion .nav[data-solid][data-tone="paper"] {
   background: var(--color-white);
+}
+html.motion .nav[data-solid][data-tone="dark"] {
+  background: var(--color-ink);
 }
 html.motion .nav[data-tone="dark"] {
   color: var(--color-white);

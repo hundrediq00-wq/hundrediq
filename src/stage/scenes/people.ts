@@ -1,14 +1,37 @@
+import { CircleGeometry, Mesh, MeshBasicMaterial, SRGBColorSpace, TextureLoader } from "three";
 import { easeOut, span } from "../math";
 import { type Box, ring, sideOn } from "../poses";
 import { MarkMesh } from "../mark-mesh";
 import type { Studio } from "../studio";
 import type { SceneView } from "../types";
 
-/** One company, two founders: a one and two zeros. */
-export function createPeople(studio: Studio): SceneView {
+/* Wider than in the mark, to leave room for a face. */
+const HOLE = 118;
+
+/** One company, two founders: a one and two zeros, with the founders inside. */
+export function createPeople(
+  studio: Studio,
+  photos: (string | undefined)[],
+  wake: () => void,
+): SceneView {
   const { scene, camera } = studio.createSet();
-  const mark = new MarkMesh(studio.palette);
+  const mark = new MarkMesh(studio.palette, {
+    body: studio.palette.white,
+    zero: studio.palette.white,
+  });
   scene.add(mark);
+
+  /* A photo rolls in with its ring. After that it stays still while the ring turns. */
+  const loader = new TextureLoader();
+  const faces = photos.map((url) => {
+    if (!url) return null;
+    const map = loader.load(url, wake);
+    map.colorSpace = SRGBColorSpace;
+    map.anisotropy = studio.sharpest;
+    const face = new Mesh(new CircleGeometry(HOLE - 1, 96), new MeshBasicMaterial({ map }));
+    mark.add(face);
+    return face;
+  });
 
   return {
     update({ entered, width, spots, pointer, dt }) {
@@ -27,10 +50,15 @@ export function createPeople(studio: Studio): SceneView {
       const moving = mark.react(pointer, dt, 0.8);
       mark.pose({
         one: ring({ ...a, ry: sideOn(a.x) + a.turn }),
-        big: ring({ ...b, ry: b.turn }),
-        small: ring({ ...c, ry: c.turn }),
+        big: ring({ ...b, ry: b.turn, hole: HOLE }),
+        small: ring({ ...c, ry: c.turn, hole: HOLE }),
         tuck: 0,
       });
+      for (const [i, { x, y, scale, turn }] of [b, c].entries()) {
+        faces[i]?.position.set(x, y, 0);
+        faces[i]?.rotation.set(0, turn, 0);
+        faces[i]?.scale.setScalar(scale);
+      }
       return moving;
     },
     render: (target) => studio.render(scene, camera, target),

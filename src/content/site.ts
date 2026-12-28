@@ -6,6 +6,8 @@ import offers from "@/assets/eshtraky/offers.webp";
 import profile from "@/assets/eshtraky/profile.webp";
 import receipt from "@/assets/eshtraky/receipt.webp";
 import subscriptions from "@/assets/eshtraky/subscriptions.webp";
+import mohamed from "@/assets/founders/mohamed.webp";
+import youssef from "@/assets/founders/youssef.webp";
 
 /* Every word, link, person and project on the site. */
 
@@ -18,7 +20,7 @@ type Screen = TextBlock & { image: StaticImageData; alt: string };
 type Founder = {
   name: string;
   role: string;
-  /** Add an imported photo and it takes the place of the ring. */
+  /** A square photo, shown inside the ring. */
   photo?: StaticImageData;
 };
 
@@ -163,10 +165,12 @@ export const site: SiteContent = {
       {
         name: "Mohamed Sherif",
         role: "Co-founder and CEO",
+        photo: mohamed,
       },
       {
         name: "Youssef Adel",
         role: "Co-founder and CTO",
+        photo: youssef,
       },
     ],
   },

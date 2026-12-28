@@ -8,7 +8,12 @@ import { createStack } from "./stack";
 import { createStudio, type Studio } from "./studio";
 import type { Pointer, SceneView } from "./types";
 
-export type StageImages = { screens: string[]; crowd: string[] };
+export type StageImages = {
+  screens: string[];
+  crowd: string[];
+  /** In the order of the page. Without a photo the ring stays open. */
+  founders: (string | undefined)[];
+};
 
 type Recipe = {
   create: (studio: Studio, images: StageImages, wake: () => void) => SceneView;
@@ -29,7 +34,7 @@ const RECIPES: Record<string, Recipe> = {
       return 1 + Math.min(screens - 1, Math.floor(at + 0.15));
     },
   },
-  people: { create: createPeople },
+  people: { create: (studio, { founders }, wake) => createPeople(studio, founders, wake) },
   contact: { create: createContact },
 };
 
@@ -109,7 +114,6 @@ export function startStage(images: StageImages): () => void {
         };
       }
     }
-    stack.aimIris(document.querySelector<HTMLElement>('[data-spot="founder1"]'));
     stack.update(scrollY);
     wake();
   };

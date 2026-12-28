@@ -12,6 +12,7 @@ import { showEshtraky, site } from "@/content/site";
 const images = {
   screens: showEshtraky ? site.eshtraky.screens.map(({ image }) => image.src) : [],
   crowd: showEshtraky ? site.eshtraky.crowd.map(({ src }) => src) : [],
+  founders: site.people.founders.map(({ photo }) => photo?.src),
 };
 
 export default function Home() {

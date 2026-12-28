@@ -56,20 +56,6 @@ export function createStack() {
       }
     },
 
-    /** The last layer opens from the middle of this element, in the layer under it. */
-    aimIris(target: HTMLElement | null) {
-      const layer = target && layerOf(target);
-      if (!target || !layer) return;
-      const next = layers[layers.indexOf(layer) + 1];
-      if (next?.entrance !== "iris") return;
-      const a = target.getBoundingClientRect();
-      const b = layer.el.getBoundingClientRect();
-      const y = a.top + a.height / 2 - b.top - Math.max(0, layer.size - height);
-      /* Under a ring drawn from the left edge of its box, as tall as the box. */
-      next.el.style.setProperty("--iris-x", `${a.left - b.left + Math.min(a.width, a.height) / 2}px`);
-      next.el.style.setProperty("--iris-y", `${y}px`);
-    },
-
     /** The part of the page in which a scene inside a layer plays. */
     range(scene: HTMLElement) {
       const layer = layerOf(scene) ?? layers[0];
