@@ -1,11 +1,12 @@
-import { site } from "@/content/site";
+import type { Product as Content } from "@/content/site";
+import { AppRing } from "../app-ring";
 import { Layer, SceneCanvas } from "../layer";
-import { LimeRing } from "../lime-ring";
 import { Logo } from "../logo";
 import { Phone } from "../phone";
 
-export function Eshtraky() {
-  const { name, text, madeBy, screens, crowd } = site.eshtraky;
+/** One of our apps: its phone rises out of a ring in the app's own colour. */
+export function Product({ product }: { product: Content }) {
+  const { id, name, text, madeBy, screens, crowd } = product;
   const made = (
     <p className="flex items-end gap-3 text-small whitespace-nowrap">
       {madeBy}
@@ -13,10 +14,10 @@ export function Eshtraky() {
     </p>
   );
   return (
-    <Layer tone="light lime@0.9" className="bg-white">
-      <section data-scene="phone" className="motion:h-[480lvh]">
+    <Layer tone="light app@0.9" className="bg-white">
+      <section data-scene="phone" data-app={id} className="motion:h-[480lvh]">
         <div data-pin className="phone-pin pin">
-          <div className="lime-flood" aria-hidden="true" />
+          <div className="app-flood" aria-hidden="true" />
           <p data-step className="app-name motion-only" aria-hidden="true">
             {name}
           </p>
@@ -30,14 +31,14 @@ export function Eshtraky() {
                 <div className="mt-6 motion:hidden wide:motion:block">{made}</div>
               </div>
               <div className="flat-only relative mx-auto w-full max-w-[32rem] pb-[9%]">
-                <LimeRing half="back" className="absolute inset-x-0 bottom-0 w-full" />
+                <AppRing half="back" className="absolute inset-x-0 bottom-0 w-full" />
                 <Phone
                   image={crowd[0]}
                   alt=""
                   sizes="(min-width: 901px) 20vw, 55vw"
                   className="relative mx-auto w-[56%]"
                 />
-                <LimeRing half="front" className="absolute inset-x-0 bottom-0 w-full" />
+                <AppRing half="front" className="absolute inset-x-0 bottom-0 w-full" />
               </div>
             </div>
             <div data-spot="phone" className="motion-only h-full wide:h-[84svh]" />

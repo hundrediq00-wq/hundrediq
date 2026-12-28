@@ -1,22 +1,23 @@
 import { clamp, damp, span } from "./math";
+import { readColor } from "./palette";
 import type { Box } from "./poses";
 import { createContact } from "./scenes/contact";
 import { createOpening } from "./scenes/opening";
 import { createPeople } from "./scenes/people";
-import { createPhone, TOUR } from "./scenes/phone";
+import { type AppImages, createPhone, TOUR } from "./scenes/phone";
 import { createStack } from "./stack";
 import { createStudio, type Studio } from "./studio";
 import type { Pointer, SceneView } from "./types";
 
 export type StageImages = {
-  screens: string[];
-  crowd: string[];
+  /** By the section's `data-app`. */
+  apps: Partial<Record<string, AppImages>>;
   /** In the order of the page. Without a photo the ring stays open. */
   founders: (string | undefined)[];
 };
 
 type Recipe = {
-  create: (studio: Studio, images: StageImages, wake: () => void) => SceneView;
+  create: (studio: Studio, images: StageImages, wake: () => void, el: HTMLElement) => SceneView;
   /** Which `data-step` is showing. */
   step?: (progress: number, count: number) => number;
 };
@@ -24,7 +25,11 @@ type Recipe = {
 const RECIPES: Record<string, Recipe> = {
   opening: { create: createOpening, step: (p) => (p < 0.12 ? 0 : p > 0.68 ? 1 : -1) },
   phone: {
-    create: (studio, { screens, crowd }, wake) => createPhone(studio, screens, crowd, wake),
+    create: (studio, { apps }, wake, el) => {
+      const app = apps[el.dataset.app ?? ""];
+      if (!app) throw new Error("An app section needs its screens");
+      return createPhone(studio, app, readColor("--app", el), wake);
+    },
     /* The steps are: arrival, one for each screen, finale. */
     step: (p, count) => {
       if (p < TOUR.from - 0.03) return 0;
@@ -148,7 +153,7 @@ export function startStage(images: StageImages): () => void {
     const range = stack.range(s.el);
     const inView = soft + stack.height > range.top && soft < range.gone;
     const near = soft + stack.height * 2.2 > range.top && soft < range.gone + stack.height;
-    if (near && !s.view) s.view = s.recipe.create(studio, images, wake);
+    if (near && !s.view) s.view = s.recipe.create(studio, images, wake, s.el);
     if (!inView || !s.view) return false;
 
     const progress = span(soft, range.top, range.top + range.length);

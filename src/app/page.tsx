@@ -2,17 +2,25 @@ import { Layer } from "@/components/layer";
 import { Motion } from "@/components/motion";
 import { Nav } from "@/components/nav";
 import { Contact } from "@/components/sections/contact";
-import { Eshtraky } from "@/components/sections/eshtraky";
 import { Making } from "@/components/sections/making";
 import { Opening } from "@/components/sections/opening";
 import { People } from "@/components/sections/people";
+import { Product } from "@/components/sections/product";
 import { Services } from "@/components/sections/services";
 import { SkipLink } from "@/components/skip-link";
-import { showEshtraky, site } from "@/content/site";
+import { type Product as ProductContent, showEshtraky, showSufra, site } from "@/content/site";
+
+const appImages = ({ screens, crowd, scanned }: ProductContent) => ({
+  screens: screens.map(({ image }) => image.src),
+  crowd: crowd.map(({ src }) => src),
+  scanned,
+});
 
 const images = {
-  screens: showEshtraky ? site.eshtraky.screens.map(({ image }) => image.src) : [],
-  crowd: showEshtraky ? site.eshtraky.crowd.map(({ src }) => src) : [],
+  apps: {
+    ...(showEshtraky && { eshtraky: appImages(site.eshtraky) }),
+    ...(showSufra && { sufra: appImages(site.sufra) }),
+  },
   founders: site.people.founders.map(({ photo }) => photo?.src),
 };
 
@@ -31,10 +39,16 @@ export default function Home() {
           {showEshtraky && (
             <>
               <div id="eshtraky" />
-              <Eshtraky />
+              <Product product={site.eshtraky} />
               <Layer tone="paper" solidNav className="bg-white">
                 <Making />
               </Layer>
+            </>
+          )}
+          {showSufra && (
+            <>
+              <div id="sufra" />
+              <Product product={site.sufra} />
             </>
           )}
           <div id="people" />

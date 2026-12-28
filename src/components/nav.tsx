@@ -11,7 +11,7 @@ export function Nav() {
       </a>
       <ul className="flex gap-4 text-small wide:gap-10">
         {site.nav.map(({ label, href }) => (
-          <li key={href} className="first:nth-last-4:max-[30rem]:hidden">
+          <li key={href} className="nth-last-[n+4]:max-[30rem]:hidden">
             <a href={href} className="nav-link flex min-h-11 items-center">
               {label}
             </a>

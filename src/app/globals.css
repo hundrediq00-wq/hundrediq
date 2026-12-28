@@ -8,7 +8,9 @@
   --color-ink: #0b0b0c;
   --color-signal: #ff4b12;
   --color-steel: #5b5d61;
+  /* One colour for each app, used only in its own section. */
   --color-lime: #d6f400;
+  --color-saffron: #f2b33d;
   --color-line: rgb(11 11 12 / 0.18);
 
   --text-*: initial;
@@ -234,7 +236,7 @@ html.motion .nav[data-tone="dark"] {
 html.motion .nav[data-tone="signal"] .nav-zero {
   fill: var(--color-white);
 }
-html.motion .nav[data-tone="lime"] .nav-zero {
+html.motion .nav[data-tone="app"] .nav-zero {
   fill: currentColor;
 }
 @keyframes nav-in {
@@ -316,16 +318,22 @@ html.motion .about[data-on] .late {
   transition: opacity 0.9s 0.5s;
 }
 
-/* ---- Eshtraky ---- */
+/* ---- Our apps ---- */
 
-.lime-flood {
+[data-app="eshtraky"] {
+  --app: var(--color-lime);
+}
+[data-app="sufra"] {
+  --app: var(--color-saffron);
+}
+.app-flood {
   display: none;
 }
-html.motion .lime-flood {
+html.motion .app-flood {
   display: block;
   position: absolute;
   inset: 0;
-  background: var(--color-lime);
+  background: var(--app);
   clip-path: var(--flood, circle(0));
 }
 .app-name {

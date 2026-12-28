@@ -8,6 +8,12 @@ import receipt from "@/assets/eshtraky/receipt.webp";
 import subscriptions from "@/assets/eshtraky/subscriptions.webp";
 import mohamed from "@/assets/founders/mohamed.webp";
 import youssef from "@/assets/founders/youssef.webp";
+import sufraAds from "@/assets/sufra/ads.webp";
+import sufraDish from "@/assets/sufra/dish.webp";
+import sufraGrills from "@/assets/sufra/grills.webp";
+import sufraMenu from "@/assets/sufra/menu.webp";
+import sufraOrder from "@/assets/sufra/order.webp";
+import sufraOrders from "@/assets/sufra/orders.webp";
 
 /* Every word, link, person and project on the site. */
 
@@ -24,6 +30,19 @@ type Founder = {
   photo?: StaticImageData;
 };
 
+/** An app of ours, with a section of its own. */
+export type Product = {
+  id: "eshtraky" | "sufra";
+  name: string;
+  text: string;
+  madeBy: string;
+  screens: Screen[];
+  /** Screens that only join the last picture of the section. */
+  crowd: [StaticImageData, ...StaticImageData[]];
+  /** The screen that the ring climbs past, as if to scan it. */
+  scanned: number;
+};
+
 type SiteContent = {
   name: string;
   line: string;
@@ -37,14 +56,8 @@ type SiteContent = {
   hero: { text: string };
   about: TextBlock;
   services: { title: string; items: (TextBlock & { path: string; more: string })[]; steps: Step[] };
-  eshtraky: {
-    name: string;
-    text: string;
-    madeBy: string;
-    screens: Screen[];
-    /** Screens that only join the last picture of the section. */
-    crowd: [StaticImageData, ...StaticImageData[]];
-  };
+  eshtraky: Product;
+  sufra: Product;
   making: { title: string; facts: { term: string; detail: string }[]; note: string };
   people: { title: string; company: TextBlock; founders: Founder[] };
   contact: TextBlock;
@@ -52,6 +65,9 @@ type SiteContent = {
 
 /** Hidden until the app launches. Set to true to bring back its sections and nav link. */
 export const showEshtraky: boolean = false;
+
+/** Hidden until we decide to show it. Set to true to bring in its section and nav link. */
+export const showSufra: boolean = false;
 
 export const site: SiteContent = {
   name: "HundredIQ",
@@ -66,6 +82,7 @@ export const site: SiteContent = {
   nav: [
     { label: "What we do", href: "/#what-we-do" },
     ...(showEshtraky ? [{ label: "Eshtraky", href: "/#eshtraky" } as const] : []),
+    ...(showSufra ? [{ label: "Sufra", href: "/#sufra" } as const] : []),
     { label: "People", href: "/#people" },
     { label: "Contact", href: "/#contact" },
   ],
@@ -116,6 +133,7 @@ export const site: SiteContent = {
     ],
   },
   eshtraky: {
+    id: "eshtraky",
     name: "Eshtraky",
     text: "Our first app. One place to find, book and follow kids’ sports in Egypt.",
     madeBy: "Made by",
@@ -140,6 +158,35 @@ export const site: SiteContent = {
       },
     ],
     crowd: [offers, clubs, receipt, profile],
+    scanned: 2,
+  },
+  sufra: {
+    id: "sufra",
+    name: "Sufra",
+    text: "In the making. A menu that takes the order, then tells the restaurant which ad brought it.",
+    madeBy: "Made by",
+    screens: [
+      {
+        title: "Scan the table, see the menu",
+        text: "Nothing to install. When a price changes or a dish runs out, the menu changes too.",
+        image: sufraMenu,
+        alt: "Sufra menu in Arabic, with today’s dish, categories and prices.",
+      },
+      {
+        title: "The order writes itself",
+        text: "Sizes, extras and the address go to the restaurant’s WhatsApp in one clear message.",
+        image: sufraOrder,
+        alt: "Sufra order in Arabic, with three dishes, delivery, the total and a WhatsApp button.",
+      },
+      {
+        title: "Know which ad paid off",
+        text: "Every ad has its own link, so the owner sees the orders it brought and what each one cost.",
+        image: sufraAds,
+        alt: "Sufra ads report in Arabic with sample numbers, comparing orders from two ads.",
+      },
+    ],
+    crowd: [sufraMenu, sufraDish, sufraGrills, sufraOrders],
+    scanned: 0,
   },
   making: {
     title: "How Eshtraky was made",

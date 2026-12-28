@@ -1,4 +1,4 @@
-import { Plane, Vector3 } from "three";
+import { type Color, Plane, Vector3 } from "three";
 import { clamp, damp, easeInOut, easeOut, hump, mix, settle, span, TAU } from "../math";
 import { createPhoneParts, PHONE_HEIGHT } from "../phone-mesh";
 import { ring } from "../poses";
@@ -21,10 +21,12 @@ const CROWD = [
   { x: -2.12, y: 62, z: -120, turn: 0.62 },
 ] as const;
 
+export type AppImages = { screens: string[]; crowd: string[]; scanned: number };
+
 export function createPhone(
   studio: Studio,
-  screens: string[],
-  crowd: string[],
+  { screens, crowd, scanned }: AppImages,
+  color: Color,
   wake: () => void,
 ): SceneView {
   const { palette } = studio;
@@ -41,7 +43,7 @@ export function createPhone(
     return { place, other };
   });
 
-  const halo = new RingMesh(palette.lime);
+  const halo = new RingMesh(color);
   scene.add(halo);
 
   const style: Record<string, string> = {};
@@ -94,8 +96,8 @@ export function createPhone(
       /* The floor hides the phone only while it is still coming up. */
       floor.constant = rise < 1 ? -(ground - 42 * k) : 1e5;
 
-      /* The ring climbs the phone once, to scan the code at the door. */
-      const scanning = index === count - 1 && finale === 0 ? hump(span(at - index, 0.1, 0.9)) : 0;
+      /* The ring climbs the phone once, to scan a code. */
+      const scanning = index === scanned && finale === 0 ? hump(span(at - index, 0.1, 0.9)) : 0;
       const climb = scanning * 470 * k;
       const stand = 1 - lie;
       halo.settle(dt);
@@ -111,7 +113,7 @@ export function createPhone(
           depth: mix(mix(46, 70, stand), 12, finale),
         }),
       );
-      halo.material.color.lerpColors(palette.lime, palette.ink, span(finale, 0.05, 0.5));
+      halo.material.color.lerpColors(color, palette.ink, span(finale, 0.05, 0.5));
 
       /* The app's colour spreads from the ring over the whole screen. */
       style["--flood"] = finale
