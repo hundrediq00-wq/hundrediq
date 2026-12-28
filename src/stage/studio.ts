@@ -27,6 +27,10 @@ export type Studio = {
     camera: PerspectiveCamera;
     wall: Mesh<PlaneGeometry, ShadowMaterial>;
   };
+  /** Sends a picture to the graphics card ahead of time, so that showing it costs nothing. */
+  prepare: (texture: Texture) => void;
+  /** Draws a set once, out of sight. The first time is slow, so it must not happen mid-scroll. */
+  rehearse: (scene: Scene, camera: PerspectiveCamera) => void;
   render: (scene: Scene, camera: PerspectiveCamera, target: CanvasRenderingContext2D) => void;
   dispose: () => void;
 };
@@ -42,6 +46,15 @@ export function createStudio(): Studio {
   const reflections = photographLights(renderer);
   let width = 0;
   let height = 0;
+
+  /* One at a time, with room for a few frames in between. */
+  const waiting: Texture[] = [];
+  let timer = 0;
+  const prepareNext = () => {
+    const texture = waiting.shift();
+    if (texture) renderer.initTexture(texture);
+    timer = waiting.length ? window.setTimeout(prepareNext, 60) : 0;
+  };
 
   return {
     palette,
@@ -83,6 +96,18 @@ export function createStudio(): Studio {
       return { scene, camera, wall };
     },
 
+    prepare(texture) {
+      waiting.push(texture);
+      timer ||= window.setTimeout(prepareNext, 60);
+    },
+
+    rehearse(scene, camera) {
+      renderer.setViewport(0, 0, 1, 1);
+      renderer.setScissor(0, 0, 1, 1);
+      renderer.setScissorTest(true);
+      renderer.render(scene, camera);
+    },
+
     render(scene, camera, target) {
       const { width: w, height: h } = target.canvas;
       if (w > width || h > height) {
@@ -99,6 +124,7 @@ export function createStudio(): Studio {
     },
 
     dispose() {
+      clearTimeout(timer);
       reflections.dispose();
       renderer.dispose();
     },

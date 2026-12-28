@@ -17,6 +17,8 @@ export type StageImages = {
 };
 
 type Recipe = {
+  /** Too slow to build while the visitor scrolls, so it is built at the start. */
+  early?: boolean;
   create: (studio: Studio, images: StageImages, wake: () => void, el: HTMLElement) => SceneView;
   /** Which `data-step` is showing. */
   step?: (progress: number, count: number) => number;
@@ -25,6 +27,7 @@ type Recipe = {
 const RECIPES: Record<string, Recipe> = {
   opening: { create: createOpening, step: (p) => (p < 0.12 ? 0 : p > 0.68 ? 1 : -1) },
   phone: {
+    early: true,
     create: (studio, { apps }, wake, el) => {
       const app = apps[el.dataset.app ?? ""];
       if (!app) throw new Error("An app section needs its screens");
@@ -153,7 +156,7 @@ export function startStage(images: StageImages): () => void {
     const range = stack.range(s.el);
     const inView = soft + stack.height > range.top && soft < range.gone;
     const near = soft + stack.height * 2.2 > range.top && soft < range.gone + stack.height;
-    if (near && !s.view) s.view = s.recipe.create(studio, images, wake, s.el);
+    if ((near || s.recipe.early) && !s.view) s.view = s.recipe.create(studio, images, wake, s.el);
     if (!inView || !s.view) return false;
 
     const progress = span(soft, range.top, range.top + range.length);

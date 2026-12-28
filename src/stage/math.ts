@@ -14,6 +14,15 @@ export const settle = (t: number) => 1 + 2.1 * (t - 1) ** 3 + 1.1 * (t - 1) ** 2
 /** Up and down again: 0, 1, 0. */
 export const hump = (t: number) => Math.sin(Math.PI * clamp(t));
 
+/** Moves towards a target like a soft spring: it starts and stops gently, and never overshoots. */
+export function glide(at: { value: number; speed: number }, to: number, pull: number, dt: number) {
+  const gap = at.value - to;
+  const push = (at.speed + pull * gap) * dt;
+  const fade = Math.exp(-pull * dt);
+  at.value = to + (gap + push) * fade;
+  at.speed = (at.speed - pull * push) * fade;
+}
+
 /** Moves towards a target at the same speed on every screen refresh rate. */
 export const damp = (from: number, to: number, speed: number, dt: number) =>
   from + (to - from) * (1 - Math.exp(-speed * dt));

@@ -2,6 +2,7 @@ import {
   CylinderGeometry,
   ExtrudeGeometry,
   Group,
+  ImageBitmapLoader,
   Mesh,
   MeshBasicMaterial,
   MeshPhysicalMaterial,
@@ -9,11 +10,10 @@ import {
   Shape,
   ShapeGeometry,
   SRGBColorSpace,
-  type Texture,
-  TextureLoader,
+  Texture,
 } from "three";
 import { HALF_PI } from "./math";
-import type { Palette } from "./palette";
+import type { Studio } from "./studio";
 
 /* The screens are 1440 by 3120. */
 const SCREEN = { w: 284, h: 284 * (3120 / 1440), r: 36 };
@@ -41,7 +41,7 @@ function screenGeometry() {
   const geometry = new ShapeGeometry(rounded(SCREEN.w, SCREEN.h, SCREEN.r), 16);
   const { position, uv } = geometry.attributes;
   for (let i = 0; i < position.count; i++) {
-    uv.setXY(i, position.getX(i) / SCREEN.w + 0.5, position.getY(i) / SCREEN.h + 0.5);
+    uv.setXY(i, position.getX(i) / SCREEN.w + 0.5, 0.5 - position.getY(i) / SCREEN.h);
   }
   return geometry;
 }
@@ -59,8 +59,10 @@ const extrude = (shape: Shape, depth: number, bevel: number) => {
 };
 
 /** Shared parts, so that five phones cost little more than one. */
-export function createPhoneParts(palette: Palette, sharpest: number, onLoad: () => void) {
-  const loader = new TextureLoader();
+export function createPhoneParts(studio: Studio, onLoad: () => void) {
+  const { palette, sharpest } = studio;
+  /* Reads the pictures away from the page, so that scrolling never waits for them. */
+  const loader = new ImageBitmapLoader();
   const body = extrude(rounded(BODY.w, BODY.h, BODY.r), 17, 4);
   const camera = extrude(rounded(104, 104, 30), 3, 2);
   const lens = new CylinderGeometry(19, 19, 5, 48).rotateX(HALF_PI);
@@ -76,12 +78,19 @@ export function createPhoneParts(palette: Palette, sharpest: number, onLoad: () 
 
   return {
     load(url: string): Texture {
-      const texture = loader.load(url, onLoad);
+      const texture = new Texture();
       texture.colorSpace = SRGBColorSpace;
       texture.anisotropy = sharpest;
+      texture.flipY = false;
+      loader.load(url, (picture) => {
+        texture.image = picture;
+        texture.needsUpdate = true;
+        studio.prepare(texture);
+        onLoad();
+      });
       return texture;
     },
-    create(texture: Texture, clip: Plane | null = null) {
+    create(texture: Texture, clip: Plane) {
       const phone = new Group();
       const shell = new Mesh(body, metal(0.3));
       shell.castShadow = true;
@@ -98,14 +107,12 @@ export function createPhoneParts(palette: Palette, sharpest: number, onLoad: () 
         eye.position.set(bump.position.x + x, bump.position.y + y, -19);
         phone.add(eye);
       }
-      if (clip) {
-        phone.traverse((part) => {
-          if (part instanceof Mesh) {
-            part.material.clippingPlanes = [clip];
-            part.material.clipShadows = true;
-          }
-        });
-      }
+      phone.traverse((part) => {
+        if (part instanceof Mesh) {
+          part.material.clippingPlanes = [clip];
+          part.material.clipShadows = true;
+        }
+      });
       return { phone, screen };
     },
   };

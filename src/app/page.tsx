@@ -1,3 +1,4 @@
+import { getImageProps, type StaticImageData } from "next/image";
 import { Layer } from "@/components/layer";
 import { Motion } from "@/components/motion";
 import { Nav } from "@/components/nav";
@@ -10,9 +11,13 @@ import { Services } from "@/components/sections/services";
 import { SkipLink } from "@/components/skip-link";
 import { type Product as ProductContent, showEshtraky, showSufra, site } from "@/content/site";
 
+/** 750 pixels wide, as sharp as the 3D phone ever gets. The full size makes it stutter. */
+const screenImage = (image: StaticImageData) =>
+  getImageProps({ src: image, alt: "", width: 375 }).props.src;
+
 const appImages = ({ screens, crowd, scanned }: ProductContent) => ({
-  screens: screens.map(({ image }) => image.src),
-  crowd: crowd.map(({ src }) => src),
+  screens: screens.map(({ image }) => screenImage(image)),
+  crowd: crowd.map(screenImage),
   scanned,
 });
 

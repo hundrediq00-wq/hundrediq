@@ -1,5 +1,5 @@
 import { type Color, Plane, Vector3 } from "three";
-import { clamp, damp, easeInOut, easeOut, hump, mix, settle, span, TAU } from "../math";
+import { clamp, damp, easeInOut, easeOut, glide, hump, mix, settle, span, TAU } from "../math";
 import { createPhoneParts, PHONE_HEIGHT } from "../phone-mesh";
 import { ring } from "../poses";
 import { RingMesh } from "../ring-mesh";
@@ -31,22 +31,25 @@ export function createPhone(
 ): SceneView {
   const { palette } = studio;
   const { scene, camera } = studio.createSet();
-  const parts = createPhoneParts(palette, studio.sharpest, wake);
+  const parts = createPhoneParts(studio, wake);
   const textures = screens.map(parts.load);
   const floor = new Plane(new Vector3(0, 1, 0), 0);
   const { phone, screen } = parts.create(textures[0], floor);
   scene.add(phone);
 
   const others = CROWD.slice(0, crowd.length).map((place, i) => {
-    const { phone: other } = parts.create(parts.load(crowd[i]));
+    const { phone: other } = parts.create(parts.load(crowd[i]), floor);
     scene.add(other);
     return { place, other };
   });
 
   const halo = new RingMesh(color);
   scene.add(halo);
+  studio.rehearse(scene, camera);
 
   const style: Record<string, string> = {};
+  /* Which screen faces us. In between, the phone is turning. Before the first one it is at -1. */
+  const facing = { value: -1, speed: 0 };
   let leanX = 0;
   let leanY = 0;
 
@@ -66,19 +69,23 @@ export function createPhone(
       const top = 72 * k;
       const ground = box.y + top - 285 * k;
 
-      /* Which screen, and how far into the turn towards the next. */
+      /* The scroll picks the screen. The turn then plays at its own pace, so it stays
+         smooth however the visitor scrolls. */
       const count = textures.length;
       const at = clamp((progress - TOUR.from) / (TOUR.to - TOUR.from)) * count;
       const index = Math.min(count - 1, Math.floor(at));
-      const turn = index < count - 1 ? span(at - index, 0.7, 1) : 0;
-      const spun = easeInOut(turn);
-      const shown = textures[spun < 0.5 ? index : index + 1];
+      const next = rise < 0.3 ? -1 : Math.min(count - 1, Math.floor(at + 0.15));
+      if (rise === 0 || progress >= FINALE[1]) Object.assign(facing, { value: next, speed: 0 });
+      glide(facing, next, 6.5, dt);
+      const turning = Math.abs(next - facing.value) + Math.abs(facing.speed) > 0.001;
+      const from = Math.floor(facing.value);
+      const shown = textures[Math.max(0, Math.round(facing.value))];
       if (screen.material.map !== shown) screen.material.map = shown;
 
       const finale = easeInOut(span(progress, FINALE[0], FINALE[1]));
       const lean = (i: number) => (i % 2 ? 1 : -1) * 0.3;
-      const yaw = mix(lean(index), lean(index + 1), spun) * (1 - finale);
-      const drift = 0.12 * (at - index - 0.35) * (1 - spun);
+      const yaw = mix(lean(from), lean(from + 1), facing.value - from) * (1 - finale);
+      const drift = 0.12 * (at - facing.value - 0.35) * (1 - finale);
 
       const toX = pointer ? -pointer.ny * 0.12 : 0;
       const toY = pointer ? pointer.nx * 0.24 : 0;
@@ -91,13 +98,13 @@ export function createPhone(
       const y = box.y + top - (1 - settle(rise)) * PHONE_HEIGHT * 1.02 * k - sink;
       phone.visible = rise > 0;
       phone.position.set(box.x, y, 0);
-      phone.rotation.set(leanX, yaw + drift + leanY - (1 - easeOut(rise)) * TAU + spun * TAU, 0);
+      phone.rotation.set(leanX, yaw + drift + leanY + facing.value * TAU, 0);
       phone.scale.setScalar(size);
       /* The floor hides the phone only while it is still coming up. */
       floor.constant = rise < 1 ? -(ground - 42 * k) : 1e5;
 
       /* The ring climbs the phone once, to scan a code. */
-      const scanning = index === scanned && finale === 0 ? hump(span(at - index, 0.1, 0.9)) : 0;
+      const scanning = index === scanned && finale === 0 ? hump(span(at - index, 0.05, 0.8)) : 0;
       const climb = scanning * 470 * k;
       const stand = 1 - lie;
       halo.settle(dt);
@@ -132,7 +139,7 @@ export function createPhone(
         other.rotation.set(leanX, place.turn * out + leanY, 0);
         other.scale.setScalar(size * 0.92);
       }
-      return moving;
+      return moving || turning;
     },
     render: (target) => studio.render(scene, camera, target),
   };
