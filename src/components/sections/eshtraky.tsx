@@ -13,8 +13,8 @@ export function Eshtraky() {
     </p>
   );
   return (
-    <Layer tone="light lime@0.88" className="bg-white">
-      <section data-scene="phone" className="motion:h-[900lvh]">
+    <Layer tone="light lime@0.9" className="bg-white">
+      <section data-scene="phone" className="motion:h-[480lvh]">
         <div data-pin className="phone-pin pin">
           <div className="lime-flood" aria-hidden="true" />
           <p data-step className="app-name motion-only" aria-hidden="true">
@@ -41,7 +41,7 @@ export function Eshtraky() {
               </div>
             </div>
             <div data-spot="phone" className="motion-only h-full wide:h-[84svh]" />
-            <ul className="screens grid gap-12 px-side py-air motion:p-0 wide:grid-cols-5 wide:gap-8">
+            <ul className="screens grid gap-12 px-side py-air motion:p-0 wide:grid-cols-3 wide:gap-gap">
               {screens.map((screen) => (
                 <li
                   key={screen.title}
@@ -51,7 +51,7 @@ export function Eshtraky() {
                   <Phone
                     image={screen.image}
                     alt={screen.alt}
-                    sizes="(min-width: 901px) 16vw, 40vw"
+                    sizes="(min-width: 901px) 26vw, 40vw"
                     className="flat-only"
                   />
                   <div>

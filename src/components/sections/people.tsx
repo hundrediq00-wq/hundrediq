@@ -39,7 +39,7 @@ export function People() {
             <h3 className="subhead">{company.title}</h3>
             <p className="mt-3 text-steel">{company.text}</p>
           </div>
-          {founders.map(({ name, role, text, photo }) => (
+          {founders.map(({ name, role, photo }) => (
             <div key={name}>
               {photo ? (
                 <Image
@@ -53,7 +53,6 @@ export function People() {
               )}
               <h3 className="subhead">{name}</h3>
               <p className="mt-1.5 font-bold">{role}</p>
-              <p className="mt-3 max-w-[44ch] text-steel">{text}</p>
             </div>
           ))}
         </div>

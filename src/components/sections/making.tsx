@@ -4,7 +4,7 @@ import { Turning } from "../turning";
 export function Making() {
   const { title, facts, note } = site.making;
   return (
-    <section className="grid gap-gap px-side py-air wide:grid-cols-[1fr_1.75fr]">
+    <section className="grid content-center gap-gap px-side py-air motion:min-h-lvh wide:grid-cols-[1fr_1.75fr]">
       <h2 data-turn className="title">
         <Turning text={title} />
       </h2>

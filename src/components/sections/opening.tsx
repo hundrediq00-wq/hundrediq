@@ -8,8 +8,8 @@ import { Turning } from "../turning";
 export function Opening() {
   const { line, hero, about } = site;
   return (
-    <Layer tone="light dark@0.2" className="bg-fog">
-      <div data-scene="opening" className="motion:h-[560lvh]">
+    <Layer tone="light dark@0.26" className="bg-fog">
+      <div data-scene="opening" className="motion:h-[340lvh]">
         <div data-pin className="opening-pin pin">
           <SceneCanvas />
           <section

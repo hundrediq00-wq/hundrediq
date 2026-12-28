@@ -7,8 +7,8 @@ import type { Studio } from "../studio";
 import type { SceneView } from "../types";
 
 /* Parts of the scroll: the phone arrives, shows its screens, then the rest join. */
-export const TOUR = { from: 0.17, to: 0.78 };
-const FINALE = [0.8, 0.95] as const;
+export const TOUR = { from: 0.26, to: 0.79 };
+const FINALE = [0.8, 0.96] as const;
 
 /* Lying down, seen a little from above. */
 const FLAT = -1.24;
@@ -59,8 +59,8 @@ export function createPhone(
 
       /* The ring falls in as a zero, then lies down. The phone rises out of it. */
       const fall = easeOut(span(entered, 0.35, 1));
-      const lie = easeInOut(span(progress, 0.01, 0.075));
-      const rise = span(progress, 0.05, 0.15);
+      const lie = easeInOut(span(progress, 0.01, 0.13));
+      const rise = span(progress, 0.08, 0.24);
       const top = 72 * k;
       const ground = box.y + top - 285 * k;
 
@@ -86,17 +86,17 @@ export function createPhone(
 
       const size = k * (1 - 0.23 * finale);
       const sink = 125 * finale;
-      const y = box.y + top - (1 - settle(rise)) * PHONE_HEIGHT * 1.02 * k + 34 * k * hump(turn) - sink;
+      const y = box.y + top - (1 - settle(rise)) * PHONE_HEIGHT * 1.02 * k - sink;
       phone.visible = rise > 0;
-      phone.position.set(box.x, y, 40 * hump(turn));
+      phone.position.set(box.x, y, 0);
       phone.rotation.set(leanX, yaw + drift + leanY - (1 - easeOut(rise)) * TAU + spun * TAU, 0);
       phone.scale.setScalar(size);
       /* The floor hides the phone only while it is still coming up. */
       floor.constant = rise < 1 ? -(ground - 42 * k) : 1e5;
 
-      /* The ring climbs around the phone on every turn, and scans the code at the door. */
+      /* The ring climbs the phone once, to scan the code at the door. */
       const scanning = index === count - 1 && finale === 0 ? hump(span(at - index, 0.1, 0.9)) : 0;
-      const climb = Math.max(hump(turn), scanning) * 470 * k;
+      const climb = scanning * 470 * k;
       const stand = 1 - lie;
       halo.settle(dt);
       halo.pose(
@@ -105,9 +105,8 @@ export function createPhone(
           y: mix(ground + climb, box.y, stand) + (1 - fall) * 1100 - sink,
           z: 0,
           scale: mix(1.95 * k, Math.min(box.w, box.h) / 330, stand) * (1 + 3.4 * finale),
-          rx: mix(FLAT, 0, stand) - (1 - fall) * 5 + 0.2 * hump(turn),
+          rx: mix(FLAT, 0, stand) - (1 - fall) * 2,
           ry: leanY * 0.5,
-          rz: 0.16 * hump(turn) * (index % 2 ? 1 : -1),
           hole: mix(108, 88, stand),
           depth: mix(mix(46, 70, stand), 12, finale),
         }),

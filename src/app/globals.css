@@ -314,66 +314,6 @@ html.motion .about[data-on] .late {
   transition: opacity 0.9s 0.5s;
 }
 
-/* ---- Steps ---- */
-
-html.motion .step {
-  border-top: 1px solid var(--color-line);
-  padding-block: 1.25rem;
-}
-html.motion .step-title {
-  font-size: clamp(1.25rem, 2.5vw, 3rem);
-  transform-origin: 0 50%;
-  opacity: 0.32;
-  transition:
-    opacity 0.4s,
-    scale 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-html.motion .step[data-on] .step-title {
-  opacity: 1;
-  scale: 1.16;
-}
-html.motion .step-text {
-  max-height: 0;
-  opacity: 0;
-  overflow: clip;
-  transition:
-    max-height 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
-    opacity 0.3s;
-}
-html.motion .step[data-on] .step-text {
-  max-height: 8em;
-  padding-top: 0.75rem;
-  opacity: 1;
-  transition:
-    max-height 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
-    opacity 0.6s 0.2s;
-}
-
-/* On an upright phone or tablet there is room for one step at a time. */
-@media (max-width: 639px), (max-width: 900px) and (orientation: portrait) {
-  html.motion .steps {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-  }
-  html.motion .step {
-    grid-area: 1 / 1;
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-  html.motion .step[data-on] {
-    opacity: 1;
-    transition: opacity 0.5s 0.15s;
-  }
-  html.motion .step[data-on] .step-title {
-    font-size: var(--text-title);
-    scale: 1;
-  }
-  html.motion .step .step-text {
-    max-height: none;
-    padding-top: 0.75rem;
-  }
-}
-
 /* ---- Eshtraky ---- */
 
 .lime-flood {
@@ -400,22 +340,22 @@ html.motion .lime-flood {
     transform 0.9s cubic-bezier(0.6, 0, 0.2, 1),
     opacity 0.5s;
 }
-html.motion .phone-pin:not([data-at="0"], [data-at="6"]) .app-name {
+html.motion .phone-pin:not([data-at="0"], [data-at="4"]) .app-name {
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.86);
 }
-html.motion .phone-pin[data-at="6"] .app-name {
+html.motion .phone-pin[data-at="4"] .app-name {
   transform: translate(-50%, -50%) translateY(-24svh);
 }
 @media (min-width: 901px), (orientation: landscape) {
-  html.motion .phone-pin[data-at="6"] .app-name {
+  html.motion .phone-pin[data-at="4"] .app-name {
     transform: translate(-50%, -50%) translateY(-34svh);
   }
 }
 html.motion .app-intro {
   transition: opacity 0.5s;
 }
-html.motion .phone-pin:is([data-at="0"], [data-at="6"]) .app-intro {
+html.motion .phone-pin:is([data-at="0"], [data-at="4"]) .app-intro {
   opacity: 0;
 }
 html.motion .screens {
@@ -471,9 +411,6 @@ html.motion .screen[data-on] {
   transform: translate(-50%, -50%) scale(0);
   transition: transform 0.75s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
-.project-name {
-  transition: translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
 @media (hover: hover) {
   .ink-hover:hover {
     color: var(--color-white);
@@ -481,14 +418,11 @@ html.motion .screen[data-on] {
   .ink-hover:hover::before {
     transform: translate(-50%, -50%) scale(1);
   }
-  .ink-hover :is(p, span) {
+  .ink-hover p {
     transition: color 0.35s;
   }
-  .ink-hover:hover :is(p, span) {
+  .ink-hover:hover p {
     color: var(--color-fog);
-  }
-  .ink-hover:hover .project-name {
-    translate: 0.5em 0;
   }
 }
 

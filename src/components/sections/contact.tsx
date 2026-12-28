@@ -7,7 +7,7 @@ export function Contact() {
   const { contact, email, name, place, line } = site;
   return (
     <Layer tone="signal" entrance="iris" className="contact">
-      <footer data-scene="contact" className="motion:h-[260lvh]">
+      <footer data-scene="contact" className="motion:h-[190lvh]">
         <div data-pin className="contact-pin pin bg-signal">
           <SceneCanvas />
           <div className="grid min-h-svh grid-rows-[1fr_auto_auto] gap-[clamp(1.75rem,5vh,3.5rem)] px-side pt-20 pb-8 motion:absolute motion:inset-x-0 motion:top-0 motion:h-svh short:gap-4 short:pt-12 short:pb-4">

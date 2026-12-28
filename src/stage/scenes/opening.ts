@@ -19,14 +19,14 @@ const PULL_BACK = 1.5;
 const INTRO = 4.1;
 
 /* Parts of the scroll. */
-const DIVE_END = 0.24;
-const ARRIVE = 0.72;
-const TURN = [0.76, 0.93] as const;
+const DIVE_END = 0.3;
+const ARRIVE = 0.7;
+const TURN = [0.72, 0.9] as const;
 
-const TUNNEL = 9;
+const TUNNEL = 4;
 /* The one small orange ring among the white ones. */
-const ACCENT = 5;
-const TUNNEL_LENGTH = 9800;
+const ACCENT = 2;
+const TUNNEL_LENGTH = 6400;
 
 const halfAngle = (degrees: number) => Math.tan((degrees / 2) * (Math.PI / 180));
 
@@ -126,13 +126,12 @@ export function createOpening(studio: Studio): SceneView {
     const through = progress > DIVE_END;
     const fly = span(progress, DIVE_END, ARRIVE);
     const end = door - TUNNEL_LENGTH;
-    camera.fov = LENS + 42 * hump(fly) ** 0.8;
+    camera.fov = LENS + 24 * hump(fly) ** 0.8;
     camera.aspect = aspect;
     camera.updateProjectionMatrix();
 
     if (through) {
       camera.position.set(q.x, q.y, mix(door, end, easeOutSoft(fly)));
-      camera.rotation.z = 0.5 * hump(fly) * (1 - fly);
     } else {
       const k = span(dive, 0.12, 1) ** 2.3;
       camera.position.set(
@@ -140,7 +139,6 @@ export function createOpening(studio: Studio): SceneView {
         mix(mix(first.y, 0, pull), q.y, k),
         mix(mix(start, DISTANCE, pull), door, k),
       );
-      camera.rotation.z = 0;
     }
 
     /* The portal opens only once the mark is home, so it never shows out of place. */

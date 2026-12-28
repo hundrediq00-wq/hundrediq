@@ -18,7 +18,7 @@ export function createContact(studio: Studio): SceneView {
       const box = spots.contact;
       const moving = mark.react(progress > 0.95 ? pointer : null, dt);
       mark.pose(
-        morph(1 + span(progress, 0.1, 0.55) + span(progress, 0.55, 0.97), {
+        morph(2 + span(progress, 0.3, 0.95), {
           zero: zeroIn(box),
           hundred: box,
           iq: box,

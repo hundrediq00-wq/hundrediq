@@ -7,7 +7,6 @@ import { Making } from "@/components/sections/making";
 import { Opening } from "@/components/sections/opening";
 import { People } from "@/components/sections/people";
 import { Services } from "@/components/sections/services";
-import { Work } from "@/components/sections/work";
 import { site } from "@/content/site";
 
 const images = {
@@ -36,7 +35,6 @@ export default function Home() {
           <Eshtraky />
           <Layer tone="paper" solidNav className="bg-white">
             <Making />
-            <Work />
           </Layer>
           <div id="people" />
           <People />

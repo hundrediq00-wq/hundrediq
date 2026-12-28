@@ -19,7 +19,7 @@ export function createPeople(studio: Studio): SceneView {
       const place = (box: Box, half: number, order: number) => {
         const k = easeOut(span(entered, 0.25 + order * 0.13, 0.72 + order * 0.13));
         const x = box.x - box.w / 2 + half * scale;
-        return { x: x + (1 - k) * (width * 0.7), y: box.y, scale, turn: (1 - k) * 5 };
+        return { x: x + (1 - k) * (width * 0.35), y: box.y, scale, turn: (1 - k) * 2.4 };
       };
       const a = place(company, 39, 0);
       const b = place(founder0, 150, 1);

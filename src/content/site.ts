@@ -2,11 +2,9 @@ import type { StaticImageData } from "next/image";
 import attendance from "@/assets/eshtraky/attendance.webp";
 import clubs from "@/assets/eshtraky/clubs.webp";
 import home from "@/assets/eshtraky/home.webp";
-import offer from "@/assets/eshtraky/offer.webp";
 import offers from "@/assets/eshtraky/offers.webp";
 import profile from "@/assets/eshtraky/profile.webp";
 import receipt from "@/assets/eshtraky/receipt.webp";
-import start from "@/assets/eshtraky/start.webp";
 import subscriptions from "@/assets/eshtraky/subscriptions.webp";
 
 /* Every word, link, person and project on the site. */
@@ -17,15 +15,9 @@ type TextBlock = { title: string; text: string };
 type Link = { label: string; href: `#${string}` };
 type Step = TextBlock & { shape: ShapeKind };
 type Screen = TextBlock & { image: StaticImageData; alt: string };
-type Project = TextBlock & {
-  status: "Demo" | "In development";
-  /** Add a link and the project name becomes clickable. */
-  href?: string;
-};
 type Founder = {
   name: string;
   role: string;
-  text: string;
   /** Add an imported photo and it takes the place of the ring. */
   photo?: StaticImageData;
 };
@@ -50,7 +42,6 @@ type SiteContent = {
     crowd: [StaticImageData, ...StaticImageData[]];
   };
   making: { title: string; facts: { term: string; detail: string }[]; note: string };
-  work: { title: string; projects: Project[] };
   people: { title: string; company: TextBlock; founders: Founder[] };
   contact: TextBlock;
 };
@@ -118,22 +109,10 @@ export const site: SiteContent = {
     madeBy: "Made by",
     screens: [
       {
-        title: "Not sure where to start?",
-        text: "Compare academies and offers in one place, by age, budget and area.",
-        image: start,
-        alt: "Eshtraky welcome screen in Arabic, with the whistle logo and four sports around it.",
-      },
-      {
         title: "Find the right sport nearby",
         text: "Search by offer or activity, or start with what is near you.",
         image: home,
         alt: "Eshtraky home screen in Arabic, with search, sports and featured offers.",
-      },
-      {
-        title: "See it all before you join",
-        text: "The age group, the price and the number of sessions, on one page.",
-        image: offer,
-        alt: "Eshtraky offer in Arabic: junior swimming, ages 5 to 14, eight sessions, with its price.",
       },
       {
         title: "Follow every subscription",
@@ -168,41 +147,11 @@ export const site: SiteContent = {
           "Flutter on the phone, Laravel and PostgreSQL behind it. The AI assistant is kept away from customer data.",
       },
       {
-        term: "Who runs it",
-        detail:
-          "Mohamed has the academies, the money and daily operations. Youssef has the app, the servers and security.",
-      },
-      {
         term: "Where it is",
         detail: "Built. We’re signing up academies in New Cairo before launch.",
       },
     ],
     note: "Screens are from the app. The academies, names, prices and ratings are samples.",
-  },
-  work: {
-    title: "Other work",
-    projects: [
-      {
-        title: "Sentinel",
-        status: "In development",
-        text: "A security agent that studies a network for 14 days, then spots attacks and answers them.",
-      },
-      {
-        title: "Sufra",
-        status: "Demo",
-        text: "A restaurant menu behind a QR code. Guests order, the restaurant gets it on WhatsApp.",
-      },
-      {
-        title: "Maison Ember",
-        status: "Demo",
-        text: "An online store for hand-poured candles.",
-      },
-      {
-        title: "Atlas Console",
-        status: "Demo",
-        text: "One dashboard for a retail chain: orders, stock, customers and staff.",
-      },
-    ],
   },
   people: {
     title: "One company, two founders.",
@@ -211,12 +160,10 @@ export const site: SiteContent = {
       {
         name: "Mohamed Sherif",
         role: "Co-founder and CEO",
-        text: "Runs the plan, the money, the contracts and the partners. Managed real-estate sales before this.",
       },
       {
         name: "Youssef Adel",
         role: "Co-founder and CTO",
-        text: "Runs design, code, servers and security. A full-stack developer since 2020.",
       },
     ],
   },

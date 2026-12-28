@@ -4,7 +4,6 @@ import { createContact } from "./scenes/contact";
 import { createOpening } from "./scenes/opening";
 import { createPeople } from "./scenes/people";
 import { createPhone, TOUR } from "./scenes/phone";
-import { createSteps } from "./scenes/steps";
 import { createStack } from "./stack";
 import { createStudio, type Studio } from "./studio";
 import type { Pointer, SceneView } from "./types";
@@ -18,11 +17,7 @@ type Recipe = {
 };
 
 const RECIPES: Record<string, Recipe> = {
-  opening: { create: createOpening, step: (p) => (p < 0.1 ? 0 : p > 0.7 ? 1 : -1) },
-  steps: {
-    create: createSteps,
-    step: (p) => (p < 0.23 ? 0 : p < 0.49 ? 1 : p < 0.75 ? 2 : 3),
-  },
+  opening: { create: createOpening, step: (p) => (p < 0.12 ? 0 : p > 0.68 ? 1 : -1) },
   phone: {
     create: (studio, { screens, crowd }, wake) => createPhone(studio, screens, crowd, wake),
     /* The steps are: arrival, one for each screen, finale. */
