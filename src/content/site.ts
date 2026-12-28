@@ -58,6 +58,7 @@ export const site: SiteContent = {
   line: "A hundred steps ahead.",
   place: "Cairo",
   email: "hello@hundrediq.com",
+  whatsapp: "201100543866",
   meta: {
     title: "HundredIQ. A hundred steps ahead.",
     description: "HundredIQ is a company in Cairo. We build apps and run AI marketing.",
