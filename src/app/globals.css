@@ -364,7 +364,7 @@ html.motion .step[data-on] .step-text {
     opacity: 1;
     transition: opacity 0.5s 0.15s;
   }
-  html.motion .step .step-title {
+  html.motion .step[data-on] .step-title {
     font-size: var(--text-title);
     scale: 1;
   }
